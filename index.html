@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Jacobi — Designer</title>
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #1A1B1D;
+      --surface:   #222326;
+      --surface2:  #2a2b2f;
+      --border:    rgba(255,255,255,0.08);
+      --gold:      #FC3E00;
+      --gold-dim:  rgba(252,62,0,0.12);
+      --text:      #e4e4e8;
+      --muted:     #7a7a8a;
+      --white:     #ffffff;
+      --radius:    10px;
+      --transition: 0.35s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── TYPOGRAPHY ───────────────────────────────────────── */
+    .sans { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    h1, h2, h3, h4 { line-height: 1.2; }
+    .section-label {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+
+    /* ─── NAV ──────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(13,13,16,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .nav-logo {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 2.2rem; list-style: none;
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .nav-links a {
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.55rem 1.25rem;
+      border: 1px solid var(--gold);
+      border-radius: 5px;
+      color: var(--gold);
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--bg); }
+
+    /* ─── HERO ─────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 5vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; animation: fadeUp 1s 0.8s forwards;
+    }
+    .hero-visual img {
+      max-width: 100%; max-height: 70vh;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 60px rgba(0,0,0,0.5));
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; max-height: 35vh; }
+      .hero-visual img { max-height: 35vh; }
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 70% at 60% 40%, rgba(252,62,0,0.07) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 60% at 10% 90%, rgba(252,62,0,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-name {
+      font-size: clamp(3.2rem, 9vw, 7.5rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.0;
+      opacity: 0; animation: fadeUp 0.9s 0.35s forwards;
+    }
+    .hero-name em { font-style: normal; color: var(--gold); }
+    .hero-role {
+      margin-top: 1.6rem;
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--muted);
+      max-width: 560px;
+      opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+    }
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2.8rem;
+      opacity: 0; animation: fadeUp 0.9s 0.65s forwards;
+    }
+    .btn-primary {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em;
+      padding: 0.85rem 2rem;
+      background: var(--gold); color: var(--bg);
+      border-radius: 6px;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-secondary {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em;
+      padding: 0.85rem 2rem;
+      border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text);
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      font-family: -apple-system, sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+      opacity: 0; animation: fadeUp 1s 1.1s forwards;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, #FC3E00, transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ─── SECTIONS ─────────────────────────────────────────── */
+    section { padding: 6rem 5vw; }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .divider { width: 48px; height: 2px; background: var(--gold); margin-bottom: 2.5rem; }
+
+    /* ─── ABOUT ────────────────────────────────────────────── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 1.05rem; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .info-block { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .info-row {
+      display: flex; gap: 1rem;
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.88rem;
+    }
+    .info-label { color: var(--gold); min-width: 80px; font-weight: 600; }
+    .info-value { color: var(--muted); }
+    .info-value a:hover { color: var(--gold); }
+
+    .skills-group { margin-bottom: 2rem; }
+    .skills-group h4 {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.9rem;
+    }
+    .skills-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.8rem; font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 100px; color: var(--text);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .tag:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── EXPERIENCE ───────────────────────────────────────── */
+    #experience { background: var(--bg); }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2.5rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-date {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.8rem; color: var(--muted); padding-top: 0.2rem;
+    }
+    .timeline-content h3 {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.25rem;
+    }
+    .timeline-company {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.85rem; color: var(--gold); margin-bottom: 0.8rem; font-weight: 500;
+    }
+    .timeline-desc { font-size: 0.95rem; color: var(--muted); }
+
+    /* ─── PROJECTS ─────────────────────────────────────────── */
+    #projects { background: var(--surface); }
+    .projects-intro { max-width: 600px; color: var(--muted); margin-bottom: 3.5rem; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .project-card:hover {
+      border-color: rgba(200,169,110,0.35);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .project-img {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover; object-position: center;
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover .project-img { transform: scale(1.04); }
+    .img-wrap { overflow: hidden; }
+    .project-body { padding: 1.4rem 1.6rem 1.8rem; }
+    .project-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .project-tag {
+      font-family: -apple-system, sans-serif; font-size: 0.68rem;
+      font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.2rem 0.65rem; background: var(--gold-dim);
+      color: var(--gold); border-radius: 4px;
+    }
+    .project-title {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 1.15rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem;
+    }
+    .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+    .project-arrow {
+      display: inline-block; margin-top: 1rem;
+      font-family: -apple-system, sans-serif; font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.06em;
+      color: var(--gold); opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .project-card:hover .project-arrow { opacity: 1; transform: translateX(0); }
+
+    /* ─── MODAL ────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(5,5,8,0.92);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 860px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      transform: translateY(20px);
+      transition: transform var(--transition);
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 14px 14px 0 0; }
+    .modal-body { padding: 2.5rem; }
+    .modal-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .modal-title {
+      font-size: 1.8rem; font-weight: 400; color: var(--white); margin-bottom: 0.3rem;
+    }
+    .modal-subtitle {
+      font-family: -apple-system, sans-serif; font-size: 0.88rem;
+      color: var(--gold); margin-bottom: 1.5rem; font-weight: 500;
+    }
+    .modal-text { font-size: 0.97rem; color: var(--muted); line-height: 1.8; }
+    .modal-text p { margin-bottom: 1rem; }
+    .modal-text ul { margin: 0.5rem 0 1rem 1.5rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .modal-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.8rem; }
+    .modal-gallery img { border-radius: 6px; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .modal-close {
+      position: sticky; top: 1.2rem;
+      float: right; margin-bottom: -2rem;
+      margin-right: 1.2rem;
+      width: 36px; height: 36px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--muted); font-size: 1.2rem;
+      transition: background var(--transition), color var(--transition);
+      z-index: 5;
+    }
+    .modal-close:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+    /* ─── EDUCATION ────────────────────────────────────────── */
+    #education { background: var(--bg); }
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      transition: border-color var(--transition);
+    }
+    .edu-card:hover { border-color: rgba(200,169,110,0.3); }
+    .edu-year {
+      font-family: -apple-system, sans-serif; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.7rem;
+    }
+    .edu-degree {
+      font-family: -apple-system, sans-serif; font-size: 1rem; font-weight: 600;
+      color: var(--white); margin-bottom: 0.25rem;
+    }
+    .edu-school { font-size: 0.9rem; color: var(--muted); }
+
+    /* ─── CONTACT ──────────────────────────────────────────── */
+    #contact {
+      background: var(--surface);
+      text-align: center;
+      padding: 7rem 5vw;
+    }
+    .contact-inner { max-width: 560px; margin: 0 auto; }
+    .contact-title { font-size: clamp(2rem, 5vw, 3.2rem); color: var(--white); margin-bottom: 1rem; }
+    .contact-sub { color: var(--muted); margin-bottom: 3rem; font-size: 1.05rem; }
+    .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+    .contact-link {
+      font-family: -apple-system, sans-serif; font-size: 0.9rem; font-weight: 500;
+      color: var(--muted); display: flex; align-items: center; gap: 0.5rem;
+      transition: color var(--transition);
+    }
+    .contact-link:hover { color: var(--gold); }
+    .contact-link svg { width: 16px; height: 16px; }
+
+    /* ─── FOOTER ───────────────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: -apple-system, sans-serif; font-size: 0.78rem; color: var(--muted);
+    }
+
+    /* ─── ANIMATIONS ───────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 1; }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      .modal-gallery { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero-name { font-size: clamp(2.8rem, 13vw, 4rem); }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────────────── -->
+  <nav>
+    <span class="nav-logo">Gabriel <span>Jacobi</span></span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+    <a href="mailto:gabriel.jacobi@gmail.com" class="nav-cta sans">Get in touch</a>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">Designer — Malmö, Sweden</div>
+          <h1 class="hero-name">Gabriel<br><em>Jacobi</em></h1>
+          <p class="hero-role sans">
+            10 years of experience in UX, brand, and visual design — across game studios,
+            global corporations, and design consultancies.
+          </p>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn-primary sans">View My Work</a>
+            <a href="#about" class="btn-secondary sans">About Me</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="images/hero-animation.webp" alt="3D product renders — Superbolt NXT and Arjo Flowtron" />
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <div class="section-label">Profile</div>
+          <h2 class="section-title">Curious. Detailed.<br>Adaptable.</h2>
+          <div class="divider"></div>
+          <p>I'm a designer with <strong>10 years of experience</strong> working in-house, as a consultant, and within design studios. I've collaborated with global companies on print and digital design solutions, along with 3D and motion graphics across a range of industries.</p>
+          <p>I'm driven by curiosity and attention to detail, and I'm always looking for opportunities to grow and learn new skills. This mindset keeps my creative approach fresh and adaptable to different clients and projects.</p>
+
+          <div class="info-block">
+            <div class="info-row">
+              <span class="info-label">Location</span>
+              <span class="info-value">Vattenverksvägen 27F, Malmö</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Phone</span>
+              <span class="info-value"><a href="tel:+46765650122">+46 765 650 122</a></span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">E-mail</span>
+              <span class="info-value"><a href="mailto:gabriel.jacobi@gmail.com">gabriel.jacobi@gmail.com</a></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="section-label">Skills &amp; Tools</div>
+          <div class="skills-group">
+            <h4>Design</h4>
+            <div class="skills-tags">
+              <span class="tag">UX Design</span>
+              <span class="tag">UI Design</span>
+              <span class="tag">Brand Design</span>
+              <span class="tag">Graphic Design</span>
+              <span class="tag">Art Direction</span>
+              <span class="tag">Motion Graphics</span>
+              <span class="tag">3D Design</span>
+              <span class="tag">Layout</span>
+            </div>
+          </div>
+          <div class="skills-group">
+            <h4>Adobe Suite</h4>
+            <div class="skills-tags">
+              <span class="tag">Photoshop</span>
+              <span class="tag">Illustrator</span>
+              <span class="tag">InDesign</span>
+              <span class="tag">Premiere</span>
+              <span class="tag">After Effects</span>
+            </div>
+          </div>
+          <div class="skills-group">
+            <h4>Tools</h4>
+            <div class="skills-tags">
+              <span class="tag">Figma</span>
+              <span class="tag">Blender</span>
+              <span class="tag">Substance Design</span>
+              <span class="tag">Substance Painter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EXPERIENCE ─────────────────────────────────────────── -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-label reveal">Work Experience</div>
+      <h2 class="section-title reveal">Where I've worked</h2>
+      <div class="divider reveal"></div>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-date sans">2024 — Present</div>
+          <div class="timeline-content">
+            <h3>Lead UX Designer</h3>
+            <div class="timeline-company">Studio Midhall</div>
+            <p class="timeline-desc">Design and User Experience including game development, communication material, website and internal tools. Leading UX across digital and print product lines for an independent board game studio.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-date sans">2022 — 2024</div>
+          <div class="timeline-content">
+            <h3>Digital Product Designer</h3>
+            <div class="timeline-company">Devoteam Creative Tech</div>
+            <p class="timeline-desc">UX/UI design in a cross-functional team and agile environment, delivering digital product solutions for a range of clients.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-date sans">2016 — 2022</div>
+          <div class="timeline-content">
+            <h3>Brand Designer</h3>
+            <div class="timeline-company">Nord-Lock Group</div>
+            <p class="timeline-desc">In-house designer working with both print and digital materials, offering support for the entire Global Team. Created visual assets, publications, 3D animations, and brand communications across markets worldwide.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-date sans">2014 — 2016</div>
+          <div class="timeline-content">
+            <h3>Brand Designer</h3>
+            <div class="timeline-company">commceptaDesign</div>
+            <p class="timeline-desc">Designed print materials for major clients including Volvo, Telefónica, and Editora Positivo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ──────────────────────────────────────────── -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-label reveal">Selected Work</div>
+      <h2 class="section-title reveal">Projects</h2>
+      <div class="divider reveal"></div>
+      <p class="projects-intro reveal">A selection of projects spanning UX design, brand identity, game design, 3D, and editorial.</p>
+
+      <div class="projects-grid">
+
+        <!-- Hollow Pact -->
+        <div class="project-card reveal" onclick="openModal('modal-hollow')">
+          <div class="img-wrap">
+            <img class="project-img" src="images/page_2.jpg" alt="Hollow Pact" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">UX Design</span>
+              <span class="project-tag">Graphic Design</span>
+              <span class="project-tag">3D</span>
+            </div>
+            <div class="project-title">Hollow Pact</div>
+            <p class="project-desc">Full graphic design system for a horror-themed semi-cooperative board game — Kickstarter-funded in 16 minutes.</p>
+            <span class="project-arrow">View project →</span>
+          </div>
+        </div>
+
+        <!-- Playtesting Platform -->
+        <div class="project-card reveal" onclick="openModal('modal-playtest')">
+          <div class="img-wrap">
+            <img class="project-img" src="images/page_6.jpg" alt="Playtesting Platform" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">UI Design</span>
+              <span class="project-tag">UX Research</span>
+            </div>
+            <div class="project-title">Playtesting Platform</div>
+            <p class="project-desc">A flexible digital feedback platform for board game playtesters and game designers at Studio Midhall.</p>
+            <span class="project-arrow">View project →</span>
+          </div>
+        </div>
+
+        <!-- Beast RPG -->
+        <div class="project-card reveal" onclick="openModal('modal-beast')">
+          <div class="img-wrap">
+            <img class="project-img" src="images/page_8.jpg" alt="Beast RPG" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">Art Direction</span>
+              <span class="project-tag">Layout</span>
+              <span class="project-tag">3D</span>
+            </div>
+            <div class="project-title">Beast: The Roleplaying Game</div>
+            <p class="project-desc">Art direction and layout for a D&D 5E compatible tabletop RPG with 100+ pages of content — successfully funded on Kickstarter.</p>
+            <span class="project-arrow">View project →</span>
+          </div>
+        </div>
+
+        <!-- Creator's Guild -->
+        <div class="project-card reveal" onclick="openModal('modal-guild')">
+          <div class="img-wrap">
+            <img class="project-img" src="images/page_11.jpg" alt="Creator's Guild" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">UX/UI Design</span>
+              <span class="project-tag">Web</span>
+            </div>
+            <div class="project-title">Creator's Guild</div>
+            <p class="project-desc">A community creation platform for board game players — redesigned from scratch with full mobile responsiveness and new creative tools.</p>
+            <span class="project-arrow">View project →</span>
+          </div>
+        </div>
+
+        <!-- Arjo VTE -->
+        <div class="project-card reveal" onclick="openModal('modal-arjo-vte')">
+          <div class="img-wrap">
+            <img class="project-img" src="images/page_14.jpg" alt="Arjo VTE" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">UI Design</span>
+              <span class="project-tag">3D</span>
+              <span class="project-tag">MedTech</span>
+            </div>
+            <div class="project-title">Arjo VTE Explorer</div>
+            <p class="project-desc">An interactive 3D product experience for Arjo's Flowtron blood-clot prevention system, designed for sales and medical personnel.</p>
+            <span class="project-arrow">View project →</span>
+          </div>
+        </div>
+
+        <!-- Arjo Cumulus -->
+        <div class="project-card reveal" onclick="openModal('modal-arjo-cumulus')">
+          <div class="img-wrap">
+            <img class="project-img" src="images/page_17.jpg" alt="Arjo Cumulus" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">UI Design</span>
+              <span class="project-tag">Dashboard</span>
+              <span class="project-tag">MedTech</span>
+            </div>
+            <div class="project-title">Arjo Cumulus Project</div>
+            <p class="project-desc">Ward monitoring dashboards for connected hospital beds, enabling real-time fall-prevention protocol oversight for nurses and administrators.</p>
+            <span class="project-arrow">View project →</span>
+          </div>
+        </div>
+
+        <!-- Superbolt NXT -->
+        <div class="project-card reveal" onclick="openModal('modal-superbolt')">
+          <div class="img-wrap">
+            <img class="project-img" src="images/page_21.jpg" alt="Superbolt NXT" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">Visual Design</span>
+              <span class="project-tag">3D</span>
+              <span class="project-tag">Brand</span>
+            </div>
+            <div class="project-title">Superbolt NXT</div>
+            <p class="project-desc">Full visual language for a Nord-Lock product launch: 3D modelling, animations, brochures, landing page, and social media content for EMEA.</p>
+            <span class="project-arrow">View project →</span>
+          </div>
+        </div>
+
+        <!-- Bolted Magazine -->
+        <div class="project-card reveal" onclick="openModal('modal-bolted')">
+          <div class="img-wrap">
+            <img class="project-img" src="images/page_25.jpg" alt="Bolted Magazine" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">Art Direction</span>
+              <span class="project-tag">Editorial</span>
+              <span class="project-tag">Motion</span>
+            </div>
+            <div class="project-title">Bolted Magazine</div>
+            <p class="project-desc">Biannual publication by Nord-Lock Group on bolting technology — art directed in 10 languages including English, Korean, Chinese, and French.</p>
+            <span class="project-arrow">View project →</span>
+          </div>
+        </div>
+
+        <!-- Icon Design -->
+        <div class="project-card reveal" onclick="openModal('modal-icons')">
+          <div class="img-wrap">
+            <img class="project-img" src="images/page_28.jpg" alt="Icon Design" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">Icon Design</span>
+              <span class="project-tag">Visual Design</span>
+            </div>
+            <div class="project-title">Icon Design</div>
+            <p class="project-desc">Custom icon system for a refrigeration compressor manufacturer — complex technical concepts like specific enthalpy translated into clear visual language.</p>
+            <span class="project-arrow">View project →</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EDUCATION ─────────────────────────────────────────── -->
+  <section id="education">
+    <div class="container">
+      <div class="section-label reveal">Education</div>
+      <h2 class="section-title reveal">Academic Background</h2>
+      <div class="divider reveal"></div>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="edu-year">2016 — 2018</div>
+          <div class="edu-degree">Master of Interaction Design</div>
+          <div class="edu-school">Malmö University — Design and User Experience, including game development, communication material, website and internal tools.</div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="edu-year">2011 — Exchange</div>
+          <div class="edu-degree">Exchange Program</div>
+          <div class="edu-school">Cape Peninsula University of Technology</div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="edu-year">2008 — 2013</div>
+          <div class="edu-degree">Bachelor of Graphic Design</div>
+          <div class="edu-school">Universidade Federal do Paraná</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ───────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="section-label">Get in touch</div>
+        <h2 class="contact-title">Let's work together</h2>
+        <p class="contact-sub">Have a project in mind? I'd love to hear about it. Feel free to reach out by email or phone.</p>
+        <div class="contact-links">
+          <a href="mailto:gabriel.jacobi@gmail.com" class="contact-link sans">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            gabriel.jacobi@gmail.com
+          </a>
+          <a href="tel:+46765650122" class="contact-link sans">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.8a16 16 0 006.29 6.29l1.35-1.35a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            +46 765 650 122
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────── -->
+  <footer class="sans">
+    <span>© 2025 Gabriel Jacobi. All rights reserved.</span>
+    <span>Malmö, Sweden</span>
+  </footer>
+
+  <!-- ═══ MODALS ════════════════════════════════════════════════ -->
+
+  <!-- Hollow Pact -->
+  <div class="modal-overlay" id="modal-hollow" onclick="closeModal(event, this)">
+    <div class="modal">
+      <div class="modal-close" onclick="closeModalById('modal-hollow')">✕</div>
+      <img class="modal-img" src="images/page_2.jpg" alt="Hollow Pact" />
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="project-tag">UX Design</span>
+          <span class="project-tag">Graphic Design</span>
+          <span class="project-tag">3D</span>
+        </div>
+        <h2 class="modal-title">Hollow Pact</h2>
+        <div class="modal-subtitle">Studio Midhall · 2024–present</div>
+        <div class="modal-text">
+          <p>Hollow Pact is the latest title from Studio Midhall, launched on Kickstarter in 2025 and fully funded in just 16 minutes. The game is semi-cooperative, set in the same universe as their previous games and leaning into a horror theme: one player controls a fearful Beast, while the others take on the role of Scoundrels navigating a dangerous city.</p>
+          <p>I was responsible for graphic design across all game components, collaborating closely with the illustrator, game designers, and developers to shape the game's visual language. This included:</p>
+          <ul>
+            <li>Cards, player boards, tokens (cardboard and wood)</li>
+            <li>Iconography and typography system</li>
+            <li>Color palettes and layout standards</li>
+            <li>A 50+ page Rulebook for both newcomers and experienced players</li>
+            <li>3D product renders for Kickstarter, social media, and retail previews</li>
+            <li>3D animations for the game trailer</li>
+          </ul>
+          <p>The design process balanced atmosphere &amp; theme (horror tone through typography, colour, and texture), clarity &amp; usability (ensuring players could quickly parse information during tense gameplay).</p>
+          <p><em>Illustrations by Aron Midhall. Additional graphic design by Francisco Brewer.</em></p>
+        </div>
+        <div class="modal-gallery">
+          <img src="images/page_5.jpg" alt="Hollow Pact 3D renders" />
+          <img src="images/page_2.jpg" alt="Hollow Pact board" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Playtesting Platform -->
+  <div class="modal-overlay" id="modal-playtest" onclick="closeModal(event, this)">
+    <div class="modal">
+      <div class="modal-close" onclick="closeModalById('modal-playtest')">✕</div>
+      <img class="modal-img" src="images/page_6.jpg" alt="Playtesting Platform" />
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="project-tag">UI Design</span>
+          <span class="project-tag">UX Research</span>
+        </div>
+        <h2 class="modal-title">Playtesting Platform</h2>
+        <div class="modal-subtitle">Studio Midhall · UI Design</div>
+        <div class="modal-text">
+          <p>Studio Midhall needed a new digital playtesting platform allowing playtesters to submit feedback after a play session. Their existing solution lacked flexibility, key editing features, and cross-game support.</p>
+          <p>Following initial workshops, I defined three distinct user types — Playtesters, Game Designers, and Admins — and designed tailored experiences for each:</p>
+          <ul>
+            <li><strong>Playtesters:</strong> A frictionless, clear flow to encourage quality feedback</li>
+            <li><strong>Game Designers:</strong> Insight dashboards with both quantitative and qualitative data, filterable by game version and component</li>
+            <li><strong>Admins:</strong> System-wide management and configuration</li>
+          </ul>
+          <p>The platform combined statistics, pattern identification, and component-level feedback to help designers validate decisions and spot issues quickly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Beast RPG -->
+  <div class="modal-overlay" id="modal-beast" onclick="closeModal(event, this)">
+    <div class="modal">
+      <div class="modal-close" onclick="closeModalById('modal-beast')">✕</div>
+      <img class="modal-img" src="images/page_8.jpg" alt="Beast RPG" />
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="project-tag">Art Direction</span>
+          <span class="project-tag">Layout</span>
+          <span class="project-tag">3D</span>
+        </div>
+        <h2 class="modal-title">Beast: The Roleplaying Game</h2>
+        <div class="modal-subtitle">Studio Midhall · Art Direction &amp; Layout</div>
+        <div class="modal-text">
+          <p>Beast: The Roleplaying Game is a tabletop RPG fully compatible with D&D 5th Edition (2024 edition). Led by designer Chris S. Sims, the project features a new playable class, over 30 subclasses, 40+ spells, 100+ monsters, and more than 7 titanic Beasts.</p>
+          <p>To support the Kickstarter campaign, a free 100+ page preview guide was released — establishing the color profile, typographic system, and graphic elements that defined the final product's visual language across print, digital, and marketing.</p>
+          <p>High-quality 3D renders were produced for the Kickstarter campaign, influencer outreach, and the project trailer. The campaign was successfully funded in November 2025.</p>
+          <p><em>Illustrations by Aron Midhall and Francisco Brewer. Maps by Daniel Nilsson.</em></p>
+        </div>
+        <div class="modal-gallery">
+          <img src="images/page_10.jpg" alt="Beast RPG 3D renders" />
+          <img src="images/page_8.jpg" alt="Beast RPG spread" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Creator's Guild -->
+  <div class="modal-overlay" id="modal-guild" onclick="closeModal(event, this)">
+    <div class="modal">
+      <div class="modal-close" onclick="closeModalById('modal-guild')">✕</div>
+      <img class="modal-img" src="images/page_11.jpg" alt="Creator's Guild" />
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="project-tag">UX/UI Design</span>
+          <span class="project-tag">Web</span>
+        </div>
+        <h2 class="modal-title">Creator's Guild</h2>
+        <div class="modal-subtitle">Studio Midhall · UX/UI Design</div>
+        <div class="modal-text">
+          <p>A stretch goal from the successful Shattered Isles crowdfunding campaign, Creator's Guild is a dedicated website where players can create their own Contracts, Beasts, and Hunters — adding community-driven replayability to the Beast board game.</p>
+          <p>Starting from community research and user interviews, I redesigned the information architecture for the Studio Midhall website and defined how Creator's Guild would integrate with player accounts. Key outcomes included:</p>
+          <ul>
+            <li>Full desktop and mobile responsiveness</li>
+            <li>Support for creating Contracts, Beasts, and Hunters</li>
+            <li>Tagging, filtering, sorting, and translation management</li>
+            <li>Print-friendly versions of user creations</li>
+            <li>Successful migration of all existing user-created content</li>
+          </ul>
+          <p>The visual identity drew from Studio Midhall's dark fantasy tone — atmospheric and immersive — while maintaining a clean, functional creation interface.</p>
+        </div>
+        <div class="modal-gallery">
+          <img src="images/page_13.jpg" alt="Creator's Guild final" />
+          <img src="images/page_11.jpg" alt="Creator's Guild overview" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arjo VTE -->
+  <div class="modal-overlay" id="modal-arjo-vte" onclick="closeModal(event, this)">
+    <div class="modal">
+      <div class="modal-close" onclick="closeModalById('modal-arjo-vte')">✕</div>
+      <img class="modal-img" src="images/page_14.jpg" alt="Arjo VTE" />
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="project-tag">UI Design</span>
+          <span class="project-tag">3D</span>
+          <span class="project-tag">MedTech</span>
+        </div>
+        <h2 class="modal-title">Arjo VTE Explorer</h2>
+        <div class="modal-subtitle">Devoteam Creative Tech · UI Design</div>
+        <div class="modal-text">
+          <p>Arjo is a medical device company based in Malmö focused on patient mobility. VTE (Venous Thromboembolism) is the largest preventable cause of hospital deaths, and Arjo's Flowtron Active Compression System offers a safe method of blood-clot prevention.</p>
+          <p>The Arjo VTE Explorer was designed to give sales personnel and potential buyers an approachable way to learn about the offering — including causes and dangers of VTE — and to interact with all Arjo products in a 3D environment.</p>
+          <p>A central feature was the digital simulation of the Flowtron device setup: users could follow the same steps as they would in real life, demonstrating ease of use before purchase. All 3D models were provided or modelled based on Arjo R&D team feedback, then textured for the three.js web engine.</p>
+        </div>
+        <div class="modal-gallery">
+          <img src="images/page_16.jpg" alt="Arjo 3D models" />
+          <img src="images/page_14.jpg" alt="Arjo VTE Explorer" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arjo Cumulus -->
+  <div class="modal-overlay" id="modal-arjo-cumulus" onclick="closeModal(event, this)">
+    <div class="modal">
+      <div class="modal-close" onclick="closeModalById('modal-arjo-cumulus')">✕</div>
+      <img class="modal-img" src="images/page_17.jpg" alt="Arjo Cumulus" />
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="project-tag">UI Design</span>
+          <span class="project-tag">Dashboard</span>
+          <span class="project-tag">MedTech</span>
+        </div>
+        <h2 class="modal-title">Arjo Cumulus Project</h2>
+        <div class="modal-subtitle">Devoteam Creative Tech · UI Design</div>
+        <div class="modal-text">
+          <p>The Cumulus project is a proof of concept showcasing the connectivity capabilities of Arjo's hospital beds — streaming data from bed serial ports to the cloud. This enables remote monitoring of bed status (backrest angle, brake state, bed height) and fall-prevention protocol compliance.</p>
+          <p>I designed dashboards for three distinct user groups:</p>
+          <ul>
+            <li><strong>Nurses:</strong> Ward monitoring with accurate, fast-to-read status across variable bed counts (6 to hundreds)</li>
+            <li><strong>Local Admins:</strong> Equipment management and location tracking</li>
+            <li><strong>Arjo Employees:</strong> Client administration and fleet oversight</li>
+          </ul>
+          <p>Research involved stakeholder workshops to define user flows and design requirements. The 3D bed model was integrated into the browser using three.js.</p>
+        </div>
+        <div class="modal-gallery">
+          <img src="images/page_20.jpg" alt="Cumulus dashboard" />
+          <img src="images/page_17.jpg" alt="Cumulus overview" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Superbolt NXT -->
+  <div class="modal-overlay" id="modal-superbolt" onclick="closeModal(event, this)">
+    <div class="modal">
+      <div class="modal-close" onclick="closeModalById('modal-superbolt')">✕</div>
+      <img class="modal-img" src="images/page_21.jpg" alt="Superbolt NXT" />
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="project-tag">Visual Design</span>
+          <span class="project-tag">3D</span>
+          <span class="project-tag">Brand</span>
+        </div>
+        <h2 class="modal-title">Superbolt NXT</h2>
+        <div class="modal-subtitle">Nord-Lock Group · Visual Design</div>
+        <div class="modal-text">
+          <p>Superbolt NXT is a multi-jackbolt tensioner designed for large bolts where conventional tools can't meet torque requirements. Nord-Lock Group needed to communicate new features to existing customers and build awareness in the EMEA market.</p>
+          <p>Since the tensioner was only a prototype at launch, I modelled and textured a high-fidelity 3D model from scratch. The full scope of deliverables included:</p>
+          <ul>
+            <li>Visual language development and brand identity</li>
+            <li>Landing page design</li>
+            <li>Animations and product videos</li>
+            <li>Manuals, quick guides, and technical documentation</li>
+            <li>Brochures and social media content</li>
+          </ul>
+        </div>
+        <div class="modal-gallery">
+          <img src="images/page_22.jpg" alt="Superbolt animation" />
+          <img src="images/page_21.jpg" alt="Superbolt NXT visual" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bolted Magazine -->
+  <div class="modal-overlay" id="modal-bolted" onclick="closeModal(event, this)">
+    <div class="modal">
+      <div class="modal-close" onclick="closeModalById('modal-bolted')">✕</div>
+      <img class="modal-img" src="images/page_25.jpg" alt="Bolted Magazine" />
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="project-tag">Art Direction</span>
+          <span class="project-tag">Editorial</span>
+          <span class="project-tag">Motion</span>
+        </div>
+        <h2 class="modal-title">Bolted Magazine</h2>
+        <div class="modal-subtitle">Nord-Lock Group · Art Direction &amp; Layout</div>
+        <div class="modal-text">
+          <p>Bolted is a biannual magazine published by Nord-Lock Group sharing bolting knowledge and industry insights. Produced together with the engineering team, journalists, and marketing, the magazine is published twice a year in 10 languages: Chinese, English, Finnish, French, German, Italian, Japanese, Korean, Spanish, and Swedish.</p>
+          <p>Beyond the magazine itself, social media content was produced year-round — including motion graphics advertising the publication. I also created 3D animations for Nord-Lock's installation instructions, designed to be as visual and language-independent as possible for a global audience, modelled, textured, and animated in Blender with finishing in After Effects.</p>
+        </div>
+        <div class="modal-gallery">
+          <img src="images/page_24.jpg" alt="3D Animation" />
+          <img src="images/page_25.jpg" alt="Bolted Magazine" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Icon Design -->
+  <div class="modal-overlay" id="modal-icons" onclick="closeModal(event, this)">
+    <div class="modal">
+      <div class="modal-close" onclick="closeModalById('modal-icons')">✕</div>
+      <img class="modal-img" src="images/page_28.jpg" alt="Icon Design" />
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="project-tag">Icon Design</span>
+          <span class="project-tag">Visual Design</span>
+        </div>
+        <h2 class="modal-title">Icon Design</h2>
+        <div class="modal-subtitle">Refrigeration Systems Manufacturer</div>
+        <div class="modal-text">
+          <p>A complete custom icon system designed for a manufacturer of compressors for refrigeration systems. The project required translating complex technical and thermodynamic concepts into clear, distinctive visual language.</p>
+          <p>Many icons were designed from scratch due to the highly specialised nature of the concepts — for example, representing "specific enthalpy," one of the most challenging icons in the set. The goal was to achieve immediate recognisability and consistency across all icons in the system.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── JAVASCRIPT ──────────────────────────────────────────── -->
+  <script>
+    // Modal
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(e, overlay) {
+      if (e.target === overlay) {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+    function closeModalById(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.open').forEach(m => {
+          m.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      }
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
